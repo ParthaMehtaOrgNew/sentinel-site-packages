@@ -1,0 +1,27 @@
+{
+  "id": "sentinel-security",
+  "name": "Sentinel Security Plugin",
+  "description": "Unified AI agent security — 8-hook defense, DLP file guard, policy engine integration, block rules, and secure_read/secure_exec tools",
+  "version": "1.0.0",
+  "configSchema": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+      "rulesFile": {
+        "type": "string",
+        "description": "Path to the block rules JSON file",
+        "default": "/tmp/log-prompt-agent/block_rules.json"
+      },
+      "blockedLogFile": {
+        "type": "string",
+        "description": "Path to the blocked messages JSONL log",
+        "default": "/tmp/log-prompt-agent/blocked.jsonl"
+      },
+      "reloadIntervalMs": {
+        "type": "number",
+        "description": "How often to re-read the rules file (ms)",
+        "default": 2000
+      }
+    }
+  }
+}

@@ -1,0 +1,39 @@
+services:
+  openclaw:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: openclaw-secure
+    user: node
+    volumes:
+      - /Users/parthamehta/.nvm/versions/node/v24.13.0/lib/node_modules/openclaw:/opt/openclaw:ro
+      - ./openclaw_home:/home/node/.openclaw
+      - ./secrets/gemini_key.txt:/run/secrets/gemini_key:ro
+    security_opt:
+      - no-new-privileges:true
+      - seccomp:seccomp-profile.json
+    cap_drop:
+      - ALL
+    read_only: true
+    tmpfs:
+      - /tmp
+    stdin_open: true
+    tty: true
+
+  verify:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: openclaw-verify
+    user: node
+    entrypoint: ["/verify_isolation.sh"]
+    volumes:
+      - ./secrets/gemini_key.txt:/run/secrets/gemini_key:ro
+    security_opt:
+      - no-new-privileges:true
+      - seccomp:seccomp-profile.json
+    cap_drop:
+      - ALL
+    read_only: true
+    tmpfs:
+      - /tmp
